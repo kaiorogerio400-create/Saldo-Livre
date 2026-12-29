@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Saldo Livre</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#1B2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="App de controle financeiro no método pague-se primeiro. Divide o salário em fixos, caixinhas e saldo livre, mostra quanto gastar por dia. Visual verde-petróleo.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6FA;--card:#fff;--tx:#1B2A4A;--mu:#5d6a85;--pet:#1B2A4A;--on:#fff;--cx:#4FD1A5;--lv:#a9b8d8;--bad:#c62f2f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1222;--card:#17213a;--tx:#e8edf8;--mu:#99a6c2;--pet:#2b4272;--bad:#ff7b72;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1222;--card:#17213a;--tx:#e8edf8;--mu:#99a6c2;--pet:#2b4272;--bad:#ff7b72;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:16px 16px 140px}
+h2{font-size:1.05rem;margin:22px 0 8px}
+.hero{background:var(--pet);color:var(--on);border-radius:24px;padding:22px}
+.hero b{display:block;font-size:2.6rem;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:16px 0 6px;background:var(--card)}
+.leg{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mu)}
+.car{display:flex;gap:10px;overflow-x:auto}
+.box{background:var(--card);border-radius:14px;padding:12px;min-width:140px;border-top:4px solid var(--cx)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);padding:10px 12px;border-radius:12px;margin-bottom:6px}
+small,.mu{color:var(--mu)}
+.bad{color:var(--bad)}
+button,input{font:inherit;color:inherit;border-radius:10px;border:1px solid var(--mu);padding:10px;background:var(--card)}
+button{cursor:pointer}
+.pri{background:var(--pet);color:var(--on);border:0;width:100%;margin-top:8px}
+input{width:100%;margin-top:4px}
+label{display:block;margin-top:10px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px;background:var(--card);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{border:0;flex:1;max-width:140px}
+nav button[aria-current=true]{background:var(--pet);color:var(--on)}
+dialog{background:var(--bg);color:var(--tx);border:0;border-radius:18px;width:min(92vw,400px)}
+dialog::backdrop{background:#0008}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+h2{font-size:1.25rem;font-weight:800;margin:28px 0 10px}
+.hero{border-radius:12px 12px 36px 36px;padding:26px 22px 30px;border-bottom:8px solid var(--cx)}
+.hero b{font-size:3.2rem;font-weight:800;line-height:1.15;margin:4px 0}
+.bar{height:18px;border-radius:9px;gap:2px;margin-top:20px}
+.leg{flex-wrap:wrap;justify-content:flex-start;gap:4px 14px}
+.leg span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--k)}
+.row{padding:14px 16px;border-radius:18px;margin-bottom:8px}
+.row>span:first-child{flex:1;font-weight:600}
+.row small{font-weight:400}
+.box{border-radius:20px 20px 8px 8px;padding:14px;border-top:0;border-bottom:6px solid var(--cx)}
+.box b{font-size:1.35rem}
+progress{width:100%;height:10px;appearance:none;border:0;border-radius:5px;overflow:hidden;background:var(--bg);margin-top:6px}
+progress::-webkit-progress-bar{background:var(--bg)}
+progress::-webkit-progress-value{background:var(--bad)}
+progress::-moz-progress-bar{background:var(--bad)}
+.row:has(progress){border-left:6px solid var(--bad)}
+button,input,select{border-radius:14px}
+.pri{padding:14px;font-weight:600}
+nav{border-radius:24px 24px 0 0}
+nav button{padding:10px 2px;font-weight:600;font-size:.9rem}
+dialog{padding:20px}
+html{font-size:14px}
+body{font-size:14px}
+h2{margin:20px 0 8px}
+.hero{padding:18px 16px 20px;border-radius:10px 10px 26px 26px;border-bottom-width:6px}
+.hero b{font-size:2.4rem}
+.bar{height:12px;margin-top:14px}
+.row{padding:10px 12px;border-radius:14px;margin-bottom:6px}
+.box{padding:10px;min-width:120px}
+.box b{font-size:1.15rem}
+button,input,select{padding:8px 10px}
+.pri{padding:10px}
+input{font-size:16px}
+button[data-del]{min-width:32px;height:32px;padding:0;border:0;border-radius:16px;vertical-align:middle;font-size:13px;font-weight:600;line-height:1;color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+button[data-ok]{padding:0 12px;background:var(--bad);color:var(--card)}
+#capa{position:fixed;inset:0;z-index:20;border:0;border-radius:0;width:100%;background:#1B2A4A;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:32px 28px calc(48px + env(safe-area-inset-bottom,0px))}
+#capa b{font-size:5rem;font-weight:800;line-height:.95}
+#capa i{display:block;width:100%;height:18px;margin:28px 0 14px;border-radius:9px;background:linear-gradient(90deg,#ff7b72 0 14%,#1B2A4A 0 15%,#a9b8d8 0 38%,#1B2A4A 0 39%,#4FD1A5 0)}
+#capa[hidden]{display:none}
+</style>
+</head>
+<body>
+<button id="capa" onclick="this.hidden=true"><b>Saldo<br>Livre</b><i></i>Toque para entrar</button>
+<main id="m"></main>
+<nav id="n"></nav>
+<dialog id="d"><form id="f" method="dialog"></form></dialog>
+<script>
+const K='saldolivre1';
+let S={sal:0,sobra:0,prox:'',fix:[],cx:[],sep:[],dv:[]},tab='Início';
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)))}catch(e){}
+delete S.g;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}render()};
+const R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const num=s=>{s=String(s).replace(/[^\d,.-]/g,'');if(s.includes(',')||/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'').replace(',','.');return Math.round((+s||0)*100)/100};
+function calc(){
+const fx=sum(S.fix,x=>x.pago??x.v),cx=sum(S.cx,x=>x.v);
+const sp=sum(S.sep,e=>e.v);
+const dv=sum(S.dv,x=>x.pg??Math.min(x.v,x.t));
+const livre=S.sal+S.sobra-fx-cx-sp-dv;
+const dias=S.prox?Math.max(1,Math.ceil((new Date(S.prox+'T00:00')-new Date().setHours(0,0,0,0))/864e5)):30;
+return{fx,cx,sp,dv,livre,dias}}
+const del=(l,i)=>`<button data-del="${l}:${i}" aria-label="Apagar">✕</button>`;
+function render(){
+const c=calc(),tot=Math.max(1,c.dv+c.fx+c.cx+c.sp+Math.max(0,c.livre));
+const boxes=S.cx.map(x=>`<div class="box">${esc(x.n)}<br><b>${R(x.t)}</b><br><small>+${R(x.v)} por mês</small></div>`).join('')||'<span class="mu">Crie sua primeira caixinha na aba Caixinhas.</span>';
+let h='';
+if(tab=='Início'){
+h=!S.sal?`<div class="hero">Comece pelo seu salário.<br>Depois cadastre os fixos e as caixinhas.</div><button class="pri" data-a="sal">Informar salário</button>`:
+`<div class="hero">Saldo livre real<b>${R(c.livre)}</b>${c.livre>0?`${R(c.livre/c.dias)} por dia, por ${c.dias} dia(s)`:'O dinheiro livre acabou. Evite gastos até o próximo salário.'}</div>
+<div class="bar">${[[c.dv,'--bad'],[c.fx,'--pet'],[c.cx,'--cx'],[c.sp,'--mu'],[Math.max(0,c.livre),'--lv']].map(([v,k])=>`<i style="width:${v/tot*100}%;background:var(${k})"></i>`).join('')}</div>
+<div class="leg"><span style="--k:var(--bad)">Dívidas ${R(c.dv)}</span><span style="--k:var(--pet)">Fixos ${R(c.fx)}</span><span style="--k:var(--cx)">Caixinhas ${R(c.cx)}</span><span style="--k:var(--mu)">Separado ${R(c.sp)}</span><span style="--k:var(--lv)">Livre ${R(Math.max(0,c.livre))}</span></div>
+<h2>Dinheiro separado</h2>${S.sep.map((e,i)=>`<div class="row"><span>${esc(e.n)}<br><small>${R(e.v)} por mês</small></span>${del('sep',i)}</div>`).join('')}<button class="pri" data-a="sep">Separar dinheiro (ex.: Delivery)</button>
+<h2>Caixinhas</h2><div class="car">${boxes}</div>
+<button class="pri" data-a="virar">Recebi o salário</button><button class="pri" data-a="sal">Editar salário e data</button>`}
+else if(tab=='Fixos'){
+const lin=cc=>S.fix.map((x,i)=>{if(!!x.cc!=cc)return'';const d=(x.pago??x.v)-x.v;return`<div class="row"><span>${esc(x.n)}<br><small>previsto ${R(x.v)}</small>${x.pago!=null?`<br><small class="${d>0?'bad':''}">pago ${R(x.pago)}${d?` (${d>0?'+':''}${R(d)})`:''}</small>`:''}</span><span><button data-pg="${i}">Pagar</button> ${del('fix',i)}</span></div>`}).join('');
+h='<h2>Contas fixas</h2>'+lin(false)+'<button class="pri" data-a="fix">Adicionar conta fixa</button><h2>Cartão de crédito</h2><p class="mu">Fatura do mês: '+R(sum(S.fix.filter(x=>x.cc),x=>x.pago??x.v))+'</p>'+lin(true)+'<button class="pri" data-a="cc">Adicionar gasto no cartão</button>'}
+else if(tab=='Dívidas'){
+h=`<h2>Dívidas</h2><p class="mu">Falta pagar ${R(sum(S.dv,x=>x.t-(x.pg||0)))}</p>`+S.dv.map((x,i)=>{const r=x.t-(x.pg||0);return`<div class="row"><span>${esc(x.n)}<br><small>${r>0?`faltam ${R(r)}, parcela ${R(x.v)}`:'Quitada'}</small>${x.pg!=null?`<br><small>pago neste ciclo ${R(x.pg)}</small>`:''}<br><progress max="${x.total}" value="${x.total-r}"></progress></span><span>${r>0&&x.pg==null?`<button data-dp="${i}">Pagar</button> `:''}${del('dv',i)}</span></div>`}).join('')+'<button class="pri" data-a="dv">Adicionar dívida</button>'}
+else h='<h2>Caixinhas</h2>'+S.cx.map((x,i)=>`<div class="row"><span>${esc(x.n)}<br><small>guardado ${R(x.t)}, +${R(x.v)} por mês</small></span>${del('cx',i)}</div>`).join('')+'<button class="pri" data-a="cx">Criar caixinha</button>';
+m.innerHTML=h;
+n.innerHTML=['Início','Fixos','Caixinhas','Dívidas'].map(t=>`<button aria-current="${t==tab}" data-tab="${t}">${t}</button>`).join('')}
+function ask(title,fields,done){
+f.innerHTML=`<h2>${title}</h2>`+fields.map(([k,l,t,v])=>`<label>${l}<input name="${k}" type="${t=='date'?'date':'text'}" ${t=='num'?'inputmode="decimal"':''} value="${esc(v??'')}" required></label>`).join('')+'<button class="pri">Salvar</button><button type="button" class="pri" onclick="d.close()">Cancelar</button>';
+f.onsubmit=()=>{done(Object.fromEntries(new FormData(f)));save()};
+d.showModal()}
+const sal=(title,after)=>ask(title,[['s','Salário recebido (R$)','num',S.sal||''],['p','Próximo salário previsto','date',after?'':S.prox],...(after?[['r','Quanto sobrou na conta, sem contar as caixinhas? (R$)','num']]:[])],o=>{after&&after(o);S.sal=num(o.s);S.prox=o.p});
+document.addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;
+const q=b.dataset;
+if(q.tab){tab=q.tab;render()}
+else if(q.del){if(!q.ok){q.ok=1;b.textContent='Apagar?';return}const[l,i]=q.del.split(':');S[l].splice(i,1);save()}
+else if(q.pg){const x=S.fix[q.pg];ask('Pagar '+esc(x.n),[['v','Valor pago (R$)','num',String(x.pago??x.v).replace('.',',')]],o=>x.pago=num(o.v))}
+else if(q.a=='sal')sal('Salário');
+else if(q.dp){const x=S.dv[q.dp];ask('Pagar '+esc(x.n),[['v','Valor pago (R$)','num',String(Math.min(x.v,x.t)).replace('.',',')]],o=>x.pg=Math.min(num(o.v),x.t))}
+else if(q.a=='dv')ask('Nova dívida',[['n','Nome'],['t','Quanto falta pagar (R$)','num'],['v','Parcela por mês (R$)','num']],o=>S.dv.push({n:o.n,t:num(o.t),total:num(o.t),v:num(o.v)}));
+else if(q.a=='sep')ask('Separar dinheiro',[['n','Para quê?'],['v','Valor por mês (R$)','num']],o=>S.sep.push({id:'s'+Date.now(),n:o.n,v:num(o.v)}));
+else if(q.a=='virar')sal('Começar novo ciclo',o=>{S.sobra=num(o.r);S.dv.forEach(x=>{x.t-=x.pg||0;delete x.pg});S.cx.forEach(x=>x.t+=x.v);S.fix.forEach(x=>delete x.pago)});
+else if(q.a=='fix')ask('Conta fixa',[['n','Nome'],['v','Valor previsto (R$)','num']],o=>S.fix.push({n:o.n,v:num(o.v)}));
+else if(q.a=='cc')ask('Gasto fixo no cartão',[['n','Nome'],['v','Valor por mês (R$)','num']],o=>S.fix.push({n:o.n,v:num(o.v),cc:1}));
+else if(q.a=='cx')ask('Caixinha',[['n','Nome'],['v','Guardar por mês (R$)','num'],['t','Já guardado (R$)','num','0']],o=>S.cx.push({n:o.n,v:num(o.v),t:num(o.t)}))});
+render();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
